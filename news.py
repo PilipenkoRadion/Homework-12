@@ -1,5 +1,5 @@
 import requests
-from Email_with_oop_write.config import API_KEY
+from config import API_KEY
 
 
 class NewsFeed:
@@ -32,8 +32,9 @@ class NewsFeed:
             return f"Ошибка Api key. \nТекущий статус {responce.status_code}"
         content_dict = responce.json()
         articles = content_dict["articles"]
-        if "articles" in content_dict:
-            return "Ошибка в API key, нету ключа articles"
+
+        if articles:
+            return f"Ошибки API key нету в articles, извините за темой {self.interests}, нету пока новостей!"
         if not articles:
             return f"Нету новостей за темой {self.interests}"
         # email_body = ""
@@ -53,6 +54,7 @@ class NewsFeed:
             url = articles_dict.get("url", "Сссылка недоступна")
             email_body += f"{title}\n{url}\n\n"
         return email_body
+
 
 if "__main__" == __name__:
     new_feed = NewsFeed(

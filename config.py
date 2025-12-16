@@ -3,6 +3,3 @@ ADMIN_EMAIL_PASSWORD = "gprm jfnl zolf xfiu"
 TARGET_HOUR = 10
 TARGET_MINUTE = 0
 
-class SMTP:
-    def smtp():
-        pass
