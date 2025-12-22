@@ -25,18 +25,27 @@ class NewsFeed:
             f"language={self.language}&"
             f"apiKey={self.api_url}"
         )
-
         responce = requests.get(url)
-        # print(responce, "\n\n")
-        if responce.status_code != 200:
-            return f"Ошибка Api key. \nТекущий статус {responce.status_code}"
-        content_dict = responce.json()
-        articles = content_dict["articles"]
+        responce.raise_for_status()
+        articles = responce.json().get("articles",[])
+        return articles
+        # if responce.status_code != 200:
+        #     return f"Ошибка Api key. \nТекущий статус {responce.status_code}"
+        # content_dict = responce.json()
+        # articles = content_dict["articles"]
+        # if not articles:
+        #     return f"Нету новостей за темой {self.interests}"
+        
 
-        if articles:
-            return f"Ошибки API key нету в articles, извините за темой {self.interests}, нету пока новостей!"
-        if not articles:
-            return f"Нету новостей за темой {self.interests}"
+
+
+
+
+
+
+
+
+
         # email_body = ""
         # for article_dict in articles:
         #     email_body = (
